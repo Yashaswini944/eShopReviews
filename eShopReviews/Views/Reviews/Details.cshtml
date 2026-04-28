@@ -1,0 +1,68 @@
+﻿@model ApplicationCore.Entities.Review
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+
+        <h2 class="mb-4">Review Details</h2>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+
+                <h4 class="card-title">@Model.UserName</h4>
+
+                <div class="mb-3">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        if (i <= Model.Rating)
+                        {
+                            <span class="text-warning" style="font-size:1.5rem">&#9733;</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted" style="font-size:1.5rem">&#9733;</span>
+                        }
+                    }
+                </div>
+
+                <p class="card-text fs-5">@Model.Comment</p>
+
+                <hr />
+
+                <div class="text-muted">
+                    <p><strong>Created:</strong> @Model.CreatedAt.ToLocalTime().ToString("f")</p>
+
+                    @if (Model.UpdatedAt != null)
+                    {
+                        <p><strong>Last Updated:</strong> @Model.UpdatedAt?.ToLocalTime().ToString("f")</p>
+                    }
+                </div>
+
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a asp-action="Edit"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-primary">
+                Edit Review
+            </a>
+
+            <a asp-action="Delete"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-danger">
+                Delete Review
+            </a>
+
+            <a asp-action="Index"
+                   asp-route-productId="@Model.ProductId"
+                   class="btn btn-secondary ms-auto">
+                Back to Reviews
+            </a>
+        </div>
+
+    </div>
+</div>

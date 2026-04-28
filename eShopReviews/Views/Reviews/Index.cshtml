@@ -1,0 +1,71 @@
+﻿@model IEnumerable<ApplicationCore.Entities.Review>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var productId = (int)ViewBag.ProductId;
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <h2 class="mb-3">Reviews @productId</h2>
+
+        <a class="btn btn-primary mb-3" asp-action="Create" asp-route-productId="@productId">
+            Add Review
+        </a>
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info">
+                No reviews yet.
+            </div>
+        }
+        else
+        {
+            @foreach (var review in Model)
+            {
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <strong>@review.UserName</strong>
+                                <div>
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        if (i <= review.Rating)
+                                        {
+                                            <span class="text-warning">&#9733;</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">&#9733;</span>
+                                        }
+                                    }
+                                </div>
+                            </div>
+                            <small class="text-muted">
+                                @review.CreatedAt.ToLocalTime().ToString("g")
+                            </small>
+                        </div>
+                        <p class="mt-2 mb-1">@review.Comment</p>
+
+                        <div class="mt-2">
+                            <a class="btn btn-sm btn-outline-secondary"
+                                   asp-action="Edit"
+                                   asp-route-id="@review.Id">
+                                Edit
+                            </a>
+
+                            <form asp-action="Delete" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@review.Id" />
+                                <input type="hidden" name="productId" value="@review.ProductId" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>

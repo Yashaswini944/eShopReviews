@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ApplicationCore/ApplicationCore.csproj" />
+  <Project Path="eShopReviews/eShopReviews.csproj" />
+  <Project Path="Infrastructure/Infrastructure.csproj" />
+</Solution>
